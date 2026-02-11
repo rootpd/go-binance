@@ -47,11 +47,11 @@ func (as *apiService) NewOrder(or NewOrderRequest) (*ProcessedOrder, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from Ticker/24hr")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -103,11 +103,11 @@ func (as *apiService) NewOrderTest(or NewOrderRequest) error {
 	if err != nil {
 		return err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return errors.Wrap(err, "unable to read response from Ticker/24hr")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return as.handleError(textRes)
@@ -133,11 +133,11 @@ func (as *apiService) QueryOrder(qor QueryOrderRequest) (*ExecutedOrder, error) 
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from order.get")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -176,11 +176,11 @@ func (as *apiService) CancelOrder(cor CancelOrderRequest) (*CanceledOrder, error
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from order.delete")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -216,11 +216,11 @@ func (as *apiService) OpenOrders(oor OpenOrdersRequest) ([]*ExecutedOrder, error
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from openOrders.get")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -261,11 +261,11 @@ func (as *apiService) AllOrders(aor AllOrdersRequest) ([]*ExecutedOrder, error) 
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from allOrders.get")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -299,11 +299,11 @@ func (as *apiService) Account(ar AccountRequest) (*Account, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from account.get")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -373,11 +373,11 @@ func (as *apiService) MyTrades(mtr MyTradesRequest) ([]*Trade, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from myTrades.get")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -448,11 +448,11 @@ func (as *apiService) Withdraw(wr WithdrawRequest) (*WithdrawResult, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from withdraw.post")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -494,11 +494,11 @@ func (as *apiService) DepositHistory(hr HistoryRequest) ([]*Deposit, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from depositHistory.post")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
@@ -556,11 +556,11 @@ func (as *apiService) WithdrawHistory(hr HistoryRequest) ([]*Withdrawal, error) 
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 	textRes, err := ioutil.ReadAll(res.Body)
 	if err != nil {
 		return nil, errors.Wrap(err, "unable to read response from withdrawHistory.post")
 	}
-	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		return nil, as.handleError(textRes)
